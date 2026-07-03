@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoseNet Posture Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+</head>
+<body>
+    <main id="main">
+        <canvas id="three-bg" aria-hidden="true"></canvas>
+
+        <section id="page1" class="app-shell">
+            <div class="topbar">
+                <div>
+                    <p class="eyebrow">AI posture tracking</p>
+                    <h1>PoseNet Posture Lab</h1>
+                </div>
+                <div id="model-status" class="status-pill">Loading model</div>
+            </div>
+
+            <div class="workspace-3d">
+                <aside class="metric-panel left-panel">
+                    <span class="panel-label">Live Signal</span>
+                    <strong id="pose-count">0</strong>
+                    <p>tracked poses</p>
+                </aside>
+
+                <section class="camera-card">
+                    <div class="camera-header">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div id="camera-stage"></div>
+                    <div class="posture-readout">
+                        <p>Current posture</p>
+                        <strong id="posture-label">Detecting...</strong>
+                    </div>
+                </section>
+
+                <aside class="metric-panel right-panel">
+                    <span class="panel-label">Alignment</span>
+                    <strong id="alignment-score">--</strong>
+                    <p>head to shoulder offset</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
